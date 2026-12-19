@@ -30,4 +30,9 @@ public class TestCaseService {
         return repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Test case not found" + id));
     }
+
+    public void delete(Long id) {
+        TestCase testCase = findById(id);
+        repository.delete(testCase);
+    }
 }
